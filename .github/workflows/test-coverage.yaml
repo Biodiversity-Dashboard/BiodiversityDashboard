@@ -1,10 +1,10 @@
+name: test-coverage
+
 on:
   push:
     branches: [main, master]
   pull_request:
     branches: [main, master]
-
-name: test-coverage
 
 jobs:
   test-coverage:
@@ -25,5 +25,5 @@ jobs:
           needs: coverage
 
       - name: Test coverage
-        run: covr::codecov(quiet = FALSE)
+        run: covr::codecov()
         shell: Rscript {0}
